@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/gallery_title"
+        android:layout_width="@dimen/gallery_match_constraint"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/gallery_screen_padding"
+        android:text="@string/app_name"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="@dimen/gallery_title_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/photo_list"
+        android:layout_width="@dimen/gallery_match_constraint"
+        android:layout_height="@dimen/gallery_match_constraint"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/gallery_grid_padding"
+        android:paddingEnd="@dimen/gallery_grid_padding"
+        android:paddingBottom="@dimen/gallery_grid_padding"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gallery_title" />
+
+    <ProgressBar
+        android:id="@+id/initial_progress"
+        android:layout_width="@dimen/gallery_initial_spinner_size"
+        android:layout_height="@dimen/gallery_initial_spinner_size"
+        android:contentDescription="@string/gallery_loading"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/initial_error"
+        android:layout_width="@dimen/gallery_match_constraint"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/gallery_screen_padding"
+        android:paddingEnd="@dimen/gallery_screen_padding"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/gallery_load_error" />
+
+        <Button
+            android:id="@+id/retry_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gallery_error_gap"
+            android:text="@string/retry" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

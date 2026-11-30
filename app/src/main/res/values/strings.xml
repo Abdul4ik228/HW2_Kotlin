@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Фотогалерея</string>
+    <string name="gallery_load_error">Не удалось загрузить фотографии</string>
+    <string name="gallery_page_error">Не удалось загрузить следующую страницу</string>
+    <string name="gallery_loading">Загрузка фотографий</string>
+    <string name="gallery_loading_page">Загрузка следующей страницы</string>
+    <string name="retry">Повторить</string>
+    <string name="photo_number">Фото №%1$d</string>
+</resources>

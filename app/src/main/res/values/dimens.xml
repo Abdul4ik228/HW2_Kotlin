@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="gallery_match_constraint">0dp</dimen>
+    <dimen name="gallery_screen_padding">16dp</dimen>
+    <dimen name="gallery_grid_padding">12dp</dimen>
+    <dimen name="gallery_card_margin">4dp</dimen>
+    <dimen name="gallery_card_radius">12dp</dimen>
+    <dimen name="gallery_title_size">28sp</dimen>
+    <dimen name="gallery_error_gap">12dp</dimen>
+    <dimen name="gallery_initial_spinner_size">48dp</dimen>
+    <dimen name="gallery_page_spinner_size">24dp</dimen>
+    <dimen name="gallery_image_request_width">600px</dimen>
+</resources>

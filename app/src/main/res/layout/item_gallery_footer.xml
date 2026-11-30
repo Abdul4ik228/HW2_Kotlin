@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/gallery_screen_padding">
+
+    <ProgressBar
+        android:id="@+id/page_progress"
+        style="?android:attr/progressBarStyleSmall"
+        android:layout_width="@dimen/gallery_page_spinner_size"
+        android:layout_height="@dimen/gallery_page_spinner_size"
+        android:layout_gravity="center"
+        android:contentDescription="@string/gallery_loading_page"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/page_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/gallery_page_error" />
+
+        <Button
+            android:id="@+id/page_retry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gallery_error_gap"
+            android:text="@string/retry" />
+    </LinearLayout>
+</FrameLayout>
