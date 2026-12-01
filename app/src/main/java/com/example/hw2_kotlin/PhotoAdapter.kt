@@ -9,7 +9,7 @@ import coil.request.CachePolicy
 import com.example.hw2_kotlin.databinding.ItemPhotoBinding
 import kotlin.math.roundToInt
 
-class PhotoAdapter(private val onPhotoClick: (Int) -> Unit) :
+class PhotoAdapter(private val onPhotoClick: (String, Int) -> Unit) :
     RecyclerView.Adapter<PhotoAdapter.PhotoHolder>() {
     private var photos = emptyList<Photo>()
 
@@ -39,12 +39,6 @@ class PhotoAdapter(private val onPhotoClick: (Int) -> Unit) :
 
     inner class PhotoHolder(private val binding: ItemPhotoBinding) :
         RecyclerView.ViewHolder(binding.root) {
-        init {
-            binding.root.setOnClickListener {
-                val position = bindingAdapterPosition
-                if (position != RecyclerView.NO_POSITION) onPhotoClick(position)
-            }
-        }
 
         fun bind(photo: Photo, number: Int) {
             val image = binding.photoImage
@@ -59,6 +53,10 @@ class PhotoAdapter(private val onPhotoClick: (Int) -> Unit) :
             val width = image.resources.getDimensionPixelSize(R.dimen.gallery_image_request_width)
             val height = (width.toDouble() * photo.height / photo.width).roundToInt().coerceAtLeast(1)
             val url = "${PhotoApi.BASE_URL}id/${photo.id}/$width/$height"
+
+            binding.root.setOnClickListener {
+                onPhotoClick(url, number)
+            }
             image.load(url) {
                 memoryCachePolicy(CachePolicy.ENABLED)
                 diskCachePolicy(CachePolicy.ENABLED)
