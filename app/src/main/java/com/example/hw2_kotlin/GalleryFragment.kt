@@ -2,7 +2,6 @@ package com.example.hw2_kotlin
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -20,13 +19,21 @@ class GalleryFragment : Fragment(R.layout.fragment_gallery) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentGalleryBinding.bind(view)
         val viewModel = ViewModelProvider(requireActivity())[GalleryViewModel::class.java]
-        val photoAdapter = PhotoAdapter { position ->
-            Toast.makeText(
-                requireContext(),
-                getString(R.string.photo_number, position + 1),
-                Toast.LENGTH_SHORT,
-            ).show()
+
+        var detailOpening = false
+
+        val photoAdapter = PhotoAdapter { url, number ->
+            if (!detailOpening && !parentFragmentManager.isStateSaved) {
+                detailOpening = true
+
+                parentFragmentManager.beginTransaction()
+                    .setReorderingAllowed(true)
+                    .replace(R.id.main, PhotoDetailFragment.newInstance(url, number))
+                    .addToBackStack(null)
+                    .commit()
+            }
         }
+
         val footerAdapter = GalleryFooterAdapter(viewModel::retry)
         val grid = StaggeredGridLayoutManager(
             resources.getInteger(R.integer.gallery_columns),
@@ -39,6 +46,7 @@ class GalleryFragment : Fragment(R.layout.fragment_gallery) {
         // Последняя видимая позиция берётся из всех колонок сетки.
         binding.photoList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (dy <= 0) return
                 val lastVisible = grid.findLastVisibleItemPositions(null).maxOrNull() ?: return
                 val photoCount = photoAdapter.itemCount
                 if (photoCount > 0 && lastVisible >= photoCount - 1) {
